@@ -1,0 +1,35 @@
+# Datalix Bot – Beispielkonfiguration (TOML)
+# Kopiere diese Datei nach config.toml und fülle die Werte aus.
+# Unbekannte Schlüssel führen bewusst zu einem Fehler (Tippschutz).
+
+[log]
+level = "info"   # debug | info | warn | error
+file  = ""       # leer = stderr, sonst Pfad zur Logdatei
+
+# ── Discord-Bot ─────────────────────────────────────────────
+# token wird sowohl vom Bot als auch vom Monitor genutzt (der Monitor postet
+# als dieser Bot in die unten konfigurierten Channels).
+# api_token = Datalix-Account-Token: der Bot holt sich die steuerbaren Services
+# damit selbst aus der API (/service/list) – KEINE manuelle Service-Liste mehr.
+[bot]
+token     = "DISCORD_BOT_TOKEN_HERE"
+api_token = "DATALIX_API_TOKEN_HERE"
+owner_id  = "owner_id"     # darf geschützte Commands ausführen
+guild_id  = "guild_id"     # leer = global (bis zu 1 h Rollout)
+
+# ── Monitor ─────────────────────────────────────────────────
+# Der Monitor entdeckt ALLE Services des Accounts selbst über bot.api_token und
+# postet sie als bot.token in die unten genannten Channels — KEINE Service-Liste.
+# channel/alerts_channel = Discord-Channel-IDs (Entwicklermodus → ID kopieren).
+[monitor]
+poll_interval_seconds  = 24
+state_file             = "monitor-state.json"
+channel                = "channel_id"   # Statuswechsel (alle Services)
+alerts_channel         = "channel_id"   # DDoS-/Schwellwert-Alerts (leer = channel)
+alert_days_left        = 5       # 0 = aus
+alert_on_traffic_limit = true
+alert_on_locked        = true
+alert_on_rescue        = true    # Rescue-Modus aktiv (weglassen = an)
+alert_on_portblock     = true    # Ports gesperrt (weglassen = an)
+alert_on_maintenance   = true    # Wartung geplant (weglassen = an)
+stable_threshold       = 2       # gleiche Polls in Folge vor Meldung (Flap-Schutz)

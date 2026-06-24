@@ -1,0 +1,9 @@
+{
+  "4aa9a661-bf6c-43c2-ab03-4f6ed0386b7b": {
+    "last_state": "running",
+    "last_incident": "",
+    "alerted_days": false,
+    "alerted_traffic": false,
+    "alerted_locked": false
+  }
+}
