@@ -250,6 +250,10 @@ A few deliberate design points (see [`CLAUDE.md`](CLAUDE.md) for the full pictur
 [BurntSushi/toml](https://github.com/BurntSushi/toml) ·
 [go-chart](https://github.com/wcharczuk/go-chart)
 
+## 🤝 Contributing
+
+Issues and pull requests are welcome. If you use AI, please read [AI_POLICY.md](AI_POLICY.md) first.
+
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
